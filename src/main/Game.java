@@ -4,6 +4,7 @@ package main;
 import entities.Entity;
 import entities.Player;
 import graficos.Spritesheet;
+import world.World;
 
 import javax.swing.*;
 import java.awt.*;
@@ -29,6 +30,8 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public List<Entity> entities;
     public static Spritesheet spritesheet;
 
+    private static World world;
+
     private Player player;
 
     public Game(){
@@ -36,6 +39,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
         //Inicializado objetos
+        world = new World("/res/map.png");
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
         entities = new ArrayList<Entity>();
         spritesheet = new Spritesheet("/res/spritesheet.png");
