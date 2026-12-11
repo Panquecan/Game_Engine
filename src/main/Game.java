@@ -1,9 +1,16 @@
 package main;
 
+
+import entities.Entity;
+import entities.Player;
+import graficos.Spritesheet;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Game extends Canvas implements Runnable{
 
@@ -17,13 +24,21 @@ public class Game extends Canvas implements Runnable{
 
     private final BufferedImage image;
 
+    public List<Entity> entities;
+    public Spritesheet spritesheet;
+
     public Game(){
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
+        //Inicializado objetos
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
+        entities = new ArrayList<Entity>();
+        spritesheet = new Spritesheet("/res/spritesheet.png");
+
+        entities.add(new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16)));
     }
     public void initFrame(){
-        frame = new JFrame("Meu jogo (Graficos)");
+        frame = new JFrame("Meu jogo");
         frame.add(this);
         frame.setResizable(false);
         frame.pack();
@@ -53,7 +68,10 @@ public class Game extends Canvas implements Runnable{
     }
 
     public void tick(){
-
+        for(int i = 0; i < entities.size(); i++ ){
+            Entity e = entities.get(i);
+            e.tick();
+        }
     }
 
     public void render(){
@@ -63,9 +81,13 @@ public class Game extends Canvas implements Runnable{
             return;
         }
         Graphics g = image.getGraphics();
-        g.setColor(new Color(67,67,67));
+        g.setColor(new Color(0,0,0));
         g.fillRect(0,0,width,height);
         //Graphics2D g2 = (Graphics2D) g;
+        for(int i = 0; i < entities.size(); i++){
+            Entity e = entities.get(i);
+            e.render(g);
+        }
         g.dispose();
         g = bs.getDrawGraphics();
         g.drawImage(image, 0, 0, width*scale, height*scale, null);
