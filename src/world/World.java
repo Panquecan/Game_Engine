@@ -1,5 +1,8 @@
 package world;
 
+import entities.*;
+import main.Game;
+
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -23,12 +26,32 @@ public class World {
                     int pixelAtual = pixels[xx + (yy * map.getWidth())];
 
                     if (pixelAtual == 0xFF000000) {
+                        //Floor
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFFFFFFFF){
+                        //Wall
                         tiles[xx + (yy * WIDTH)] = new WallTile(xx*16,yy*16,Tile.TILE_WALL);
                     } else if(pixelAtual == 0xFF0032FC){
+                        //Player
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
-                    } else {
+                        Game.player.setX(xx*16);
+                        Game.player.setY(yy*16);
+
+                    }     else if(pixelAtual == 0xFFFC0000){
+                        //Enemy
+                        Game.entities.add(new Enemy(xx*16,yy*16,16,16, Entity.ENEMY_EN));
+                        tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
+                    } else if(pixelAtual == 0xFFFFA200){
+                        //Weapon
+                        Game.entities.add(new Weapon(xx*16,yy*16,16,16, Entity.WEAPON_EN));
+                        tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
+                    } else if(pixelAtual == 0xFF2EFF00){
+                        //Life pack
+                        Game.entities.add(new Lifepack(xx*16,yy*16,16,16, Entity.LIFEPACK_EN));
+                        tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
+                    } else if(pixelAtual == 0xFFFFFB00){
+                        //Bullet
+                        Game.entities.add(new Bullet(xx*16,yy*16,16,16, Entity.BULLET_EN));
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     }
                 }

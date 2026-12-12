@@ -23,16 +23,16 @@ public class Game extends Canvas implements Runnable, KeyListener {
     private boolean isRunning = true;
     private final int width = 240;
     private final int height = 160;
-    private final int scale = 4;
+    private final int scale = 3;
 
     private final BufferedImage image;
 
-    public List<Entity> entities;
+    public static List<Entity> entities;
     public static Spritesheet spritesheet;
 
     private static World world;
 
-    private Player player;
+    public static Player player;
 
     public Game(){
         addKeyListener(this);
@@ -40,11 +40,11 @@ public class Game extends Canvas implements Runnable, KeyListener {
         initFrame();
         //Inicializado objetos
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
-        entities = new ArrayList<Entity>();
         spritesheet = new Spritesheet("/res/spritesheet.png");
-        world = new World("/res/map.png");
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
+        entities = new ArrayList<Entity>();
         entities.add(player);
+        world = new World("/res/map.png");
     }
     public void initFrame(){
         frame = new JFrame("Meu jogo");
