@@ -54,7 +54,6 @@ public class Game extends Canvas implements Runnable, KeyListener {
         frame.setLocationRelativeTo(null);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setVisible(true);
-        frame.requestFocusInWindow();
     }
 
     public synchronized void start(){
@@ -112,6 +111,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
         double delta = 0;
         int frames = 0;
         double timer = System.currentTimeMillis();
+        requestFocus();
         while(isRunning){
             long now = System.nanoTime();
             delta += (now - lastTime) / ns;
