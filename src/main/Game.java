@@ -21,8 +21,8 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public static JFrame frame;
     private Thread thread;
     private boolean isRunning = true;
-    private final int width = 240;
-    private final int height = 160;
+    public static final int width = 240;
+    public static final int height = 160;
     private final int scale = 3;
 
     private final BufferedImage image;
