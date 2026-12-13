@@ -2,6 +2,7 @@ package entities;
 
 import main.Game;
 import world.Camera;
+import world.World;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -63,8 +64,8 @@ public class Player extends Entity{
              }
          }
 
-         Camera.x = this.getX() - (Game.width/2);
-         Camera.y = this.getY() - (Game.height/2);
+         Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
+         Camera.y = Camera.clamp(this.getY() - (Game.height/2), 0, World.HEIGHT*16 - Game.height);
     }
 
     public void render(Graphics g){
