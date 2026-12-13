@@ -40,7 +40,9 @@ public class World {
 
                     }     else if(pixelAtual == 0xFFFC0000){
                         //Enemy
-                        Game.entities.add(new Enemy(xx*16,yy*16,16,16, Entity.ENEMY_EN));
+                        Enemy en = new Enemy(xx*16, yy*16,16,16,Entity.ENEMY_EN);
+                        Game.entities.add(en);
+                        Game.enemies.add(en);
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFFFFA200){
                         //Weapon

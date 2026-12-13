@@ -1,6 +1,7 @@
 package main;
 
 
+import entities.Enemy;
 import entities.Entity;
 import entities.Player;
 import graficos.Spritesheet;
@@ -14,6 +15,7 @@ import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Game extends Canvas implements Runnable, KeyListener {
 
@@ -28,13 +30,17 @@ public class Game extends Canvas implements Runnable, KeyListener {
     private final BufferedImage image;
 
     public static List<Entity> entities;
+    public static List<Enemy> enemies;
     public static Spritesheet spritesheet;
 
     private static World world;
 
     public static Player player;
 
+    public static Random rand;
+
     public Game(){
+        rand = new Random();
         addKeyListener(this);
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
@@ -43,6 +49,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
         spritesheet = new Spritesheet("/res/spritesheet.png");
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities = new ArrayList<Entity>();
+        enemies = new ArrayList<Enemy>();
         entities.add(player);
         world = new World("/res/map.png");
     }
