@@ -20,8 +20,8 @@ public class Enemy extends Entity {
     public Enemy(int x, int y, int width, int height, BufferedImage sprite) {
         super(x, y, width, height, null);
         sprites = new BufferedImage[2];
-        sprites[0] = Game.spritesheet.getSprite(112, 16, 16, 16);
-        sprites[1] = Game.spritesheet.getSprite(128, 16, 16, 16);
+        this.sprites[0] = Game.spritesheet.getSprite(112, 16, 16, 16);
+        this.sprites[1] = Game.spritesheet.getSprite(128, 16, 16, 16);
 
     }
 
@@ -48,7 +48,6 @@ public class Enemy extends Entity {
         } else {
             if(Game.rand.nextInt(100) < 10){
                 Game.player.life-=Game.rand.nextInt(7);
-                System.out.println("Vida: " + Game.player.life);
                 if(Game.player.life <= 0){
                     System.exit(1);
                 }

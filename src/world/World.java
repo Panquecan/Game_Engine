@@ -40,6 +40,9 @@ public class World {
 
                     }     else if(pixelAtual == 0xFFFC0000){
                         //Enemy
+                        BufferedImage[] buf = new BufferedImage[2];
+                        buf[0] = Game.spritesheet.getSprite(112,16,16,16);
+                        buf[1] = Game.spritesheet.getSprite(128,16,16,16);
                         Enemy en = new Enemy(xx*16, yy*16,16,16,Entity.ENEMY_EN);
                         Game.entities.add(en);
                         Game.enemies.add(en);
@@ -50,7 +53,8 @@ public class World {
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFF2EFF00){
                         //Life pack
-                        Game.entities.add(new Lifepack(xx*16,yy*16,16,16, Entity.LIFEPACK_EN));
+                        Lifepack pack = new Lifepack(xx*16,yy*16,16,16, Entity.LIFEPACK_EN);
+                        Game.entities.add(pack);
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFFFFFB00){
                         //Bullet

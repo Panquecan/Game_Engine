@@ -50,10 +50,10 @@ public class Game extends Canvas implements Runnable, KeyListener {
         //Inicializado objetos
         ui = new UI();
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
-        spritesheet = new Spritesheet("/res/spritesheet.png");
-        player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities = new ArrayList<Entity>();
         enemies = new ArrayList<Enemy>();
+        spritesheet = new Spritesheet("/res/spritesheet.png");
+        player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities.add(player);
         world = new World("/res/map.png");
     }
