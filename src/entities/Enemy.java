@@ -15,13 +15,13 @@ public class Enemy extends Entity {
 
     private BufferedImage[] sprites;
 
-    private int maskx = 5,masky = 5,maskw = 8,maskh = 10;
+    private int maskx = 5, masky = 5, maskw = 8, maskh = 10;
 
     public Enemy(int x, int y, int width, int height, BufferedImage sprite) {
         super(x, y, width, height, null);
         sprites = new BufferedImage[2];
-        sprites[0] = Game.spritesheet.getSprite(112, 16,16,16);
-        sprites[1] = Game.spritesheet.getSprite(128, 16,16,16);
+        sprites[0] = Game.spritesheet.getSprite(112, 16, 16, 16);
+        sprites[1] = Game.spritesheet.getSprite(128, 16, 16, 16);
 
     }
 
@@ -32,25 +32,43 @@ public class Enemy extends Entity {
         maskw = 8;
         maskh = 10;
         */
-        if ((int) x < Game.player.getX() && World.isFree((int) (x + speed), this.getY()) && !isColidding((int) (x + speed), this.getY())) {
-            x += speed;
-        } else if ((int) x > Game.player.getX() && World.isFree((int) (x - speed), this.getY()) && !isColidding((int) (x - speed), this.getY())) {
-            x -= speed;
-        }
-        if ((int) y < Game.player.getY() && World.isFree(this.getX(), (int) (y + speed)) && !isColidding(this.getX(), (int) (y + speed))) {
-            y += speed;
-        } else if ((int) y > Game.player.getY() && World.isFree(this.getX(), (int) (y - speed)) && !isColidding(this.getX(), (int) (y - speed))) {
-            y -= speed;
-        }
-            frames++;
-            if(frames == maxFrames){
-                frames = 0;
-                index++;
-                if(index > maxIndex){
-                    index = 0;
+        if (isColiddingWithPlayer() == false) {
+
+
+            if ((int) x < Game.player.getX() && World.isFree((int) (x + speed), this.getY()) && !isColidding((int) (x + speed), this.getY())) {
+                x += speed;
+            } else if ((int) x > Game.player.getX() && World.isFree((int) (x - speed), this.getY()) && !isColidding((int) (x - speed), this.getY())) {
+                x -= speed;
+            }
+            if ((int) y < Game.player.getY() && World.isFree(this.getX(), (int) (y + speed)) && !isColidding(this.getX(), (int) (y + speed))) {
+                y += speed;
+            } else if ((int) y > Game.player.getY() && World.isFree(this.getX(), (int) (y - speed)) && !isColidding(this.getX(), (int) (y - speed))) {
+                y -= speed;
+            }
+        } else {
+            if(Game.rand.nextInt(100) < 10){
+                Game.player.life-=Game.rand.nextInt(3);
+                System.out.println("Vida: " + Game.player.life);
+                if(Game.player.life <= 0){
+                    System.exit(1);
                 }
             }
+        }
+        frames++;
+        if (frames == maxFrames) {
+            frames = 0;
+            index++;
+            if (index > maxIndex) {
+                index = 0;
+            }
+        }
+    }
 
+    public boolean isColiddingWithPlayer() {
+        Rectangle enemyCurrent = new Rectangle(this.getX() + maskx, this.getY() + masky, maskw, maskh);
+        Rectangle player = new Rectangle(Game.player.getX(), Game.player.getY(), 16, 16);
+
+        return enemyCurrent.intersects(player);
     }
 
     public boolean isColidding(int xnext, int ynext) {
@@ -67,8 +85,8 @@ public class Enemy extends Entity {
         return false;
     }
 
-    public void render(Graphics g){
-        g.drawImage(sprites[index], this.getX() - Camera.x,this.getY() - Camera.y, null);
+    public void render(Graphics g) {
+        g.drawImage(sprites[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
 
     }
 }
