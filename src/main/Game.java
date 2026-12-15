@@ -5,6 +5,7 @@ import entities.Enemy;
 import entities.Entity;
 import entities.Player;
 import graficos.Spritesheet;
+import graficos.UI;
 import world.World;
 
 import javax.swing.*;
@@ -39,12 +40,15 @@ public class Game extends Canvas implements Runnable, KeyListener {
 
     public static Random rand;
 
+    public UI ui;
+
     public Game(){
         rand = new Random();
         addKeyListener(this);
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
         //Inicializado objetos
+        ui = new UI();
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
         spritesheet = new Spritesheet("/res/spritesheet.png");
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
@@ -105,6 +109,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
             Entity e = entities.get(i);
             e.render(g);
         }
+        ui.render(g);
         g.dispose();
         g = bs.getDrawGraphics();
         g.drawImage(image, 0, 0, width*scale, height*scale, null);

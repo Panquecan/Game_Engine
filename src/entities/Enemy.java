@@ -47,12 +47,20 @@ public class Enemy extends Entity {
             }
         } else {
             if(Game.rand.nextInt(100) < 10){
-                Game.player.life-=Game.rand.nextInt(3);
+                Game.player.life-=Game.rand.nextInt(7);
                 System.out.println("Vida: " + Game.player.life);
                 if(Game.player.life <= 0){
                     System.exit(1);
                 }
             }
+            /*
+            //Sem o if, se houver colisão dano instantâneo
+                Game.player.life-=Game.rand.nextInt(7);
+                System.out.println("Vida: " + Game.player.life);
+                if(Game.player.life <= 0){
+                    System.exit(1);
+                }
+            */
         }
         frames++;
         if (frames == maxFrames) {
