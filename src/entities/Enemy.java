@@ -48,9 +48,7 @@ public class Enemy extends Entity {
         } else {
             if(Game.rand.nextInt(100) < 10){
                 Game.player.life-=Game.rand.nextInt(7);
-                if(Game.player.life <= 0){
-                    System.exit(1);
-                }
+                Game.player.isDamaged = true;
             }
             /*
             //Sem o if, se houver colisão dano instantâneo

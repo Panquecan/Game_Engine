@@ -34,7 +34,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public static List<Enemy> enemies;
     public static Spritesheet spritesheet;
 
-    private static World world;
+    public static World world;
 
     public static Player player;
 

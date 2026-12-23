@@ -1,11 +1,16 @@
 package entities;
 
+import graficos.Spritesheet;
 import main.Game;
 import world.Camera;
 import world.World;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
+
+import static main.Game.player;
+import static main.Game.spritesheet;
 
 public class Player extends Entity{
 
@@ -19,7 +24,12 @@ public class Player extends Entity{
     private BufferedImage[] rightPlayer;
     private BufferedImage[] leftPlayer;
 
+    private BufferedImage playerDamage;
+
     public static int ammo = 10;
+
+    public boolean isDamaged = false;
+    private int damageFrames = 0;
 
     public static double life = 100, maxLife = 100;
 
@@ -28,11 +38,12 @@ public class Player extends Entity{
 
         rightPlayer = new BufferedImage[4];
         leftPlayer = new BufferedImage[4];
+        playerDamage = spritesheet.getSprite(0,16,16,16);
         for(int i = 0; i < 4; i++){
-            rightPlayer[i] = Game.spritesheet.getSprite(32 + (i*16),0,16,16);
+            rightPlayer[i] = spritesheet.getSprite(32 + (i*16),0,16,16);
         }
         for(int i = 0; i < 4; i++){
-            leftPlayer[i] = Game.spritesheet.getSprite(32 + (i*16),16,16,16);
+            leftPlayer[i] = spritesheet.getSprite(32 + (i*16),16,16,16);
         }
     }
 
@@ -70,6 +81,23 @@ public class Player extends Entity{
          checkCollisionLifePack();
          checkCollisionAmmo();
 
+         if (isDamaged){
+             this.damageFrames++;
+             if(this.damageFrames == 10) {
+                this.damageFrames = 0;
+                isDamaged = false;
+             }
+         }
+
+        if(life <= 0){
+            Game.enemies = new ArrayList<Enemy>();
+            Game.spritesheet = new Spritesheet("/res/spritesheet.png");
+            Game.player = new Player(0,0,16,16,Game.spritesheet.getSprite(32,0,16,16));
+            Game.entities.add(Game.player);
+            Game.world = new World("/res/map.png");
+            return;
+        }
+
          Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
          Camera.y = Camera.clamp(this.getY() - (Game.height/2), 0, World.HEIGHT*16 - Game.height);
     }
@@ -103,10 +131,14 @@ public class Player extends Entity{
     }
 
     public void render(Graphics g){
-        if(dir == right_dir){
-            g.drawImage(rightPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
-        } else if(dir == left_dir){
-            g.drawImage(leftPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
+        if(!isDamaged){
+            if(dir == right_dir){
+                g.drawImage(rightPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
+            } else if(dir == left_dir){
+                g.drawImage(leftPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
+            }
+        } else {
+            g.drawImage(playerDamage, this.getX() - Camera.x, this.getY() - Camera.y, null);
         }
     }
 }
