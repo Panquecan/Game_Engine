@@ -19,6 +19,8 @@ public class Player extends Entity{
     private BufferedImage[] rightPlayer;
     private BufferedImage[] leftPlayer;
 
+    public static int ammo = 10;
+
     public static double life = 100, maxLife = 100;
 
     public Player(int x, int y, int width, int height, BufferedImage sprite){
@@ -66,10 +68,25 @@ public class Player extends Entity{
              }
          }
          checkCollisionLifePack();
+         checkCollisionAmmo();
 
          Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
          Camera.y = Camera.clamp(this.getY() - (Game.height/2), 0, World.HEIGHT*16 - Game.height);
     }
+
+    public void checkCollisionAmmo(){
+        for(int i = 0; i < Game.entities.size(); i++){
+            Entity atual = Game.entities.get(i);
+            if(atual instanceof Bullet){
+                if(Entity.isColidding(this,atual)){
+                    ammo+=10;
+                    //System.out.println("munição atual " + ammo);
+                    Game.entities.remove(atual);
+                }
+            }
+        }
+    }
+
     public void checkCollisionLifePack(){
         for(int i = 0; i < Game.entities.size(); i++){
             Entity atual = Game.entities.get(i);
