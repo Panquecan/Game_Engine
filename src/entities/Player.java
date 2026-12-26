@@ -153,12 +153,12 @@ public class Player extends Entity{
             if(dir == right_dir){
                 g.drawImage(rightPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
                 if(arma){
-
+                    g.drawImage(Entity.WEAPON_RIGHT_EN, this.getX() - Camera.x + 9, this.getY() - Camera.y + 2, null);
                 }
             } else if(dir == left_dir){
                 g.drawImage(leftPlayer[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
                 if(arma){
-
+                    g.drawImage(Entity.WEAPON_LEFT_EN, this.getX() - Camera.x - 9, this.getY() - Camera.y + 2, null);
                 }
             }
         } else {

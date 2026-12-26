@@ -49,7 +49,7 @@ public class World {
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFFFFA200){
                         //Weapon
-                        Game.entities.add(new Weapon(xx*16,yy*16,16,16, Entity.WEAPON_EN));
+                        Game.entities.add(new Weapon(xx*16,yy*16,16,16, Entity.WEAPON_RIGHT_EN));
                         tiles[xx + (yy * WIDTH)] = new FloorTile(xx*16,yy*16,Tile.TILE_FLOOR);
                     } else if(pixelAtual == 0xFF2EFF00){
                         //Life pack
