@@ -31,7 +31,7 @@ public class Player extends Entity{
     public boolean isDamaged = false;
     private int damageFrames = 0;
 
-    public static double life = 100, maxLife = 100;
+    public double life = 100, maxLife = 100;
 
     public Player(int x, int y, int width, int height, BufferedImage sprite){
         super(x, y, width, height, sprite);
@@ -90,6 +90,10 @@ public class Player extends Entity{
          }
 
         if(life <= 0){
+
+            Game.entities.clear();
+            Game.enemies.clear();
+            Game.entities = new ArrayList<Entity>();
             Game.enemies = new ArrayList<Enemy>();
             Game.spritesheet = new Spritesheet("/res/spritesheet.png");
             Game.player = new Player(0,0,16,16,Game.spritesheet.getSprite(32,0,16,16));
