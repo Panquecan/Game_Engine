@@ -115,7 +115,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
         g.drawImage(image, 0, 0, width*scale, height*scale, null);
         g.setFont(new Font("Arial", Font.BOLD, 20));
         g.setColor(Color.white);
-        g.drawString("Munição: " + Player.ammo, 600, 23);
+        g.drawString("Munição: " + Game.player.ammo, 600, 23);
         bs.show();
     }
 
