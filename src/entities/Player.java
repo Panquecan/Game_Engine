@@ -33,9 +33,10 @@ public class Player extends Entity{
     public boolean isDamaged = false;
     private int damageFrames = 0;
 
-    public boolean shoot = false;
+    public boolean shoot = false, mouseShoot = false;
 
     public double life = 100, maxLife = 100;
+    public int mx,my;
 
     public Player(int x, int y, int width, int height, BufferedImage sprite){
         super(x, y, width, height, sprite);
@@ -109,6 +110,26 @@ public class Player extends Entity{
                      dx = -1;
                  }
                  BulletShoot bullet = new BulletShoot(this.getX() + px,this.getY() + py,3,3,null, dx, 0);
+                 Game.bullets.add(bullet);
+             }
+         }
+
+         if(mouseShoot){
+             mouseShoot = false;
+             if (arma && ammo > 0){
+                 ammo--;
+                double angle = 0;
+                 int px = 0, py = 8;
+                 if(dir == right_dir){
+                     px = 19;
+                     angle = Math.atan2(my - (this.getY()+py-Camera.y),mx - (this.getX()+px-Camera.x));
+                 } else {
+                     px = -10;
+                     angle = Math.atan2(my - (this.getY()+py-Camera.y),mx - (this.getX()+px-Camera.x));
+                 }
+                 double dx = Math.cos(angle);
+                 double dy = Math.sin(angle);
+                 BulletShoot bullet = new BulletShoot(this.getX() + px,this.getY() + py,3,3,null, dx, dy);
                  Game.bullets.add(bullet);
              }
          }

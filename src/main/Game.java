@@ -7,19 +7,22 @@ import entities.Entity;
 import entities.Player;
 import graficos.Spritesheet;
 import graficos.UI;
+import world.Camera;
 import world.World;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-public class Game extends Canvas implements Runnable, KeyListener {
+public class Game extends Canvas implements Runnable, KeyListener, MouseListener {
 
     private static final long serialVersionUID = 1L;
     public static JFrame frame;
@@ -47,6 +50,7 @@ public class Game extends Canvas implements Runnable, KeyListener {
     public Game(){
         rand = new Random();
         addKeyListener(this);
+        addMouseListener(this);
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
         //Inicializado objetos
@@ -199,5 +203,31 @@ public class Game extends Canvas implements Runnable, KeyListener {
         if(e.getKeyCode() == KeyEvent.VK_SPACE){
             player.shoot = false;
         }
+    }
+    @Override
+    public void mouseClicked(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+        player.mouseShoot = true;
+        player.mx = (e.getX()/3);
+        player.my = (e.getY()/3);
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+
     }
 }
