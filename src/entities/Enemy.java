@@ -11,11 +11,13 @@ public class Enemy extends Entity {
 
     private double speed = 0.8;
 
+    private int maskx = 5, masky = 5, maskw = 8, maskh = 10;
+
     private int frames = 0, maxFrames = 20, index = 0, maxIndex = 1;
 
     private BufferedImage[] sprites;
 
-    private int maskx = 5, masky = 5, maskw = 8, maskh = 10;
+    private int life = 5;
 
     public Enemy(int x, int y, int width, int height, BufferedImage sprite) {
         super(x, y, width, height, null);
@@ -50,14 +52,7 @@ public class Enemy extends Entity {
                 Game.player.life-=Game.rand.nextInt(7);
                 Game.player.isDamaged = true;
             }
-            /*
             //Sem o if, se houver colisão dano instantâneo
-                Game.player.life-=Game.rand.nextInt(7);
-                System.out.println("Vida: " + Game.player.life);
-                if(Game.player.life <= 0){
-                    System.exit(1);
-                }
-            */
         }
         frames++;
         if (frames == maxFrames) {
@@ -65,6 +60,29 @@ public class Enemy extends Entity {
             index++;
             if (index > maxIndex) {
                 index = 0;
+            }
+        }
+        ColiddingWithBullet();
+
+        if(life <= 0){
+            destroySelf();
+            return;
+        }
+    }
+    public void destroySelf(){
+        Game.entities.remove(this);
+        Game.enemies.remove(this);
+    }
+
+    public void ColiddingWithBullet(){
+        for(int i = 0; i < Game.bullets.size(); i++) {
+            Entity e = Game.bullets.get(i);
+            if(e instanceof BulletShoot) {
+                if(Entity.isColidding(this, e)){
+                    life--;
+                    Game.bullets.remove(i);
+                    return;
+                }
             }
         }
     }
