@@ -13,6 +13,7 @@ public class Entity {
     public static BufferedImage WEAPON_LEFT_EN = Game.spritesheet.getSprite(128,0,16,16);
     public static BufferedImage BULLET_EN = Game.spritesheet.getSprite(96,16,16,16);
     public static BufferedImage ENEMY_EN = Game.spritesheet.getSprite(112,16,16,16);
+    public static BufferedImage ENEMY_FEEDBACK = Game.spritesheet.getSprite(144,16,16,16);
 
     protected double x;
     protected double y;
