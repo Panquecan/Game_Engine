@@ -19,6 +19,9 @@ public class Enemy extends Entity {
 
     private int life = 5;
 
+    private boolean isDamaged = false;
+    private int damageFrames = 10, damageCurrent = 0;
+
     public Enemy(int x, int y, int width, int height, BufferedImage sprite) {
         super(x, y, width, height, null);
         sprites = new BufferedImage[2];
@@ -68,6 +71,14 @@ public class Enemy extends Entity {
             destroySelf();
             return;
         }
+
+        if(isDamaged){
+            this.damageCurrent++;
+            if(this.damageCurrent ==  this.damageFrames){
+                this.damageCurrent = 0;
+                this.isDamaged = false;
+            }
+        }
     }
     public void destroySelf(){
         Game.entities.remove(this);
@@ -77,12 +88,10 @@ public class Enemy extends Entity {
     public void ColiddingWithBullet(){
         for(int i = 0; i < Game.bullets.size(); i++) {
             Entity e = Game.bullets.get(i);
-            if(e instanceof BulletShoot) {
-                if(Entity.isColidding(this, e)){
-                    life--;
-                    Game.bullets.remove(i);
-                    return;
-                }
+            if(Entity.isColidding(this, e)) {
+                isDamaged = true;
+                life--;
+                Game.bullets.remove(i);
             }
         }
     }
@@ -109,7 +118,10 @@ public class Enemy extends Entity {
     }
 
     public void render(Graphics g) {
-        g.drawImage(sprites[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
-
+        if(!isDamaged){
+            g.drawImage(sprites[index], this.getX() - Camera.x, this.getY() - Camera.y, null);
+        } else {
+            g.drawImage(Entity.ENEMY_FEEDBACK, this.getX() - Camera.x, this.getY() - Camera.y, null);
+        }
     }
 }
