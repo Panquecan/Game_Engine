@@ -32,13 +32,15 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     public static final int height = 160;
     private final int scale = 3;
 
-    private int CUR_LEVEL = 1, MAX_LEVEL = 2;
+    private static int CUR_LEVEL = 1, MAX_LEVEL = 2;
     private final BufferedImage image;
 
     public static List<Entity> entities;
     public static List<Enemy> enemies;
     public static List<BulletShoot> bullets;
     public static Spritesheet spritesheet;
+
+    public static String newWorld = "level"+CUR_LEVEL+".png";
 
     public static World world;
 
@@ -109,7 +111,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
             if(CUR_LEVEL > MAX_LEVEL){
                 CUR_LEVEL = 1;
             }
-            String newWorld = "level"+CUR_LEVEL+".png";
+
             World.restartGame(newWorld);
         }
     }

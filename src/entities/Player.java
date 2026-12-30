@@ -135,7 +135,7 @@ public class Player extends Entity{
          }
 
         if(life <= 0){
-
+            World.restartGame(Game.newWorld);
         }
 
          Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
@@ -197,6 +197,11 @@ public class Player extends Entity{
             }
         } else {
             g.drawImage(playerDamage, this.getX() - Camera.x, this.getY() - Camera.y, null);
+            if(arma && dir == right_dir){
+                g.drawImage(Entity.WEAPON_RIGHT_FEEDBACK_EN, this.getX() - Camera.x + 9, this.getY() - Camera.y + 2, null);
+            } else if(arma && dir == left_dir){
+                g.drawImage(Entity.WEAPON_LEFT_FEEDBACK_EN, this.getX() - Camera.x - 9, this.getY() - Camera.y + 2, null);
+            }
         }
     }
 }
