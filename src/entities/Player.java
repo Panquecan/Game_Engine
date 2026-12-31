@@ -135,6 +135,7 @@ public class Player extends Entity{
          }
 
         if(life <= 0){
+            life = 0;
             Game.gameState = "GAME_OVER";
         }
 

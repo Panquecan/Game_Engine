@@ -49,6 +49,9 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     public UI ui;
 
     public static String gameState = "NORMAL";
+    private boolean showMessageGameOver = true;
+    private int framesGameOver = 0;
+    private boolean restartGame = false;
 
     public Game(){
         rand = new Random();
@@ -99,6 +102,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
     public void tick(){
         if(gameState == "NORMAL"){
+            this.restartGame = false;
             for(int i = 0; i < entities.size(); i++ ){
                 Entity e = entities.get(i);
                 e.tick();
@@ -116,7 +120,22 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
                 World.restartGame(newWorld);
             }
         } else if(gameState == "GAME_OVER"){
-
+            this.framesGameOver++;
+            if(this.framesGameOver == 30){
+                this.framesGameOver = 0;
+                if(this.showMessageGameOver){
+                    this.showMessageGameOver = false;
+                } else {
+                    this.showMessageGameOver = true;
+                }
+            }
+            if(restartGame){
+                this.restartGame = false;
+                this.gameState = "NORMAL";
+                CUR_LEVEL = 1;
+                String newWorld = "level"+CUR_LEVEL+".png";
+                World.restartGame(newWorld);
+            }
         }
     }
 
@@ -154,7 +173,9 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
             g.drawString("GAME OVER", (width*scale)/2 - 145, (height*scale)/2 - 30);
             g.setColor(Color.white);
             g.setFont(new Font("Arial", Font.BOLD, 32));
-            g.drawString(" > Pressione Enter para reiniciar <", (width*scale)/2 - 235, (height*scale)/2 + 60);
+            if(showMessageGameOver){
+                g.drawString(" > Pressione Enter para reiniciar <", (width*scale)/2 - 239, (height*scale)/2 + 60);
+            }
         }
         bs.show();
     }
@@ -208,6 +229,9 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         }
         if(e.getKeyCode() == KeyEvent.VK_SPACE){
             player.shoot = true;
+        }
+        if(e.getKeyCode() == KeyEvent.VK_ENTER){
+            this.restartGame = true;
         }
     }
 
