@@ -135,7 +135,7 @@ public class Player extends Entity{
          }
 
         if(life <= 0){
-            World.restartGame(Game.newWorld);
+            Game.gameState = "GAME_OVER";
         }
 
          Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);

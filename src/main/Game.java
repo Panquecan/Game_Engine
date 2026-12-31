@@ -32,15 +32,13 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     public static final int height = 160;
     private final int scale = 3;
 
-    private static int CUR_LEVEL = 1, MAX_LEVEL = 2;
+    private int CUR_LEVEL = 1, MAX_LEVEL = 2;
     private final BufferedImage image;
 
     public static List<Entity> entities;
     public static List<Enemy> enemies;
     public static List<BulletShoot> bullets;
     public static Spritesheet spritesheet;
-
-    public static String newWorld = "level"+CUR_LEVEL+".png";
 
     public static World world;
 
@@ -49,6 +47,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     public static Random rand;
 
     public UI ui;
+
+    public static String gameState = "NORMAL";
 
     public Game(){
         rand = new Random();
@@ -98,21 +98,25 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     }
 
     public void tick(){
-        for(int i = 0; i < entities.size(); i++ ){
-            Entity e = entities.get(i);
-            e.tick();
-        }
-        for(int i = 0; i < bullets.size(); i++ ){
-            bullets.get(i).tick();
-        }
-
-        if(enemies.size() == 0){
-            CUR_LEVEL++;
-            if(CUR_LEVEL > MAX_LEVEL){
-                CUR_LEVEL = 1;
+        if(gameState == "NORMAL"){
+            for(int i = 0; i < entities.size(); i++ ){
+                Entity e = entities.get(i);
+                e.tick();
+            }
+            for(int i = 0; i < bullets.size(); i++ ){
+                bullets.get(i).tick();
             }
 
-            World.restartGame(newWorld);
+            if(enemies.size() == 0){
+                CUR_LEVEL++;
+                if(CUR_LEVEL > MAX_LEVEL) {
+                    CUR_LEVEL = 1;
+                }
+                String newWorld = "level"+CUR_LEVEL+".png";
+                World.restartGame(newWorld);
+            }
+        } else if(gameState == "GAME_OVER"){
+
         }
     }
 
@@ -141,6 +145,17 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         g.setFont(new Font("Arial", Font.BOLD, 20));
         g.setColor(Color.white);
         g.drawString("Munição: " + Game.player.ammo, 580, 23);
+        if(gameState == "GAME_OVER"){
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setColor(new Color(0,0,0,100));
+            g2.fillRect(0,0,width*scale,height*scale);
+            g.setFont(new Font("Arial", Font.BOLD, 50));
+            g.setColor(Color.red);
+            g.drawString("GAME OVER", (width*scale)/2 - 145, (height*scale)/2 - 30);
+            g.setColor(Color.white);
+            g.setFont(new Font("Arial", Font.BOLD, 32));
+            g.drawString(" > Pressione Enter para reiniciar <", (width*scale)/2 - 235, (height*scale)/2 + 60);
+        }
         bs.show();
     }
 
