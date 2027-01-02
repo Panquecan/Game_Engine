@@ -30,7 +30,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
     private boolean isRunning = true;
     public static final int width = 240;
     public static final int height = 160;
-    private final int scale = 3;
+    public static final int scale = 3;
 
     private int CUR_LEVEL = 1, MAX_LEVEL = 2;
     private final BufferedImage image;
@@ -48,6 +48,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
     public UI ui;
 
+    public Menu menu;
+
     public static String gameState = "NORMAL";
     private boolean showMessageGameOver = true;
     private int framesGameOver = 0;
@@ -59,7 +61,6 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         addMouseListener(this);
         setPreferredSize(new Dimension(width*scale,height*scale));
         initFrame();
-        //Inicializado objetos
         ui = new UI();
         image = new BufferedImage(width,height,BufferedImage.TYPE_INT_RGB);
         entities = new ArrayList<Entity>();
@@ -69,6 +70,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         player = new Player(0,0,16,16,spritesheet.getSprite(32,0,16,16));
         entities.add(player);
         world = new World("/res/level1.png");
+        menu = new Menu();
     }
     public void initFrame(){
         frame = new JFrame("Meu jogo");
@@ -136,6 +138,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
                 String newWorld = "level"+CUR_LEVEL+".png";
                 World.restartGame(newWorld);
             }
+        } else if(gameState == "MENU"){
+            menu.tick();
         }
     }
 
@@ -176,6 +180,8 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
             if(showMessageGameOver){
                 g.drawString(" > Pressione Enter para reiniciar <", (width*scale)/2 - 239, (height*scale)/2 + 60);
             }
+        } else if(gameState == "MENU"){
+            menu.render(g);
         }
         bs.show();
     }
@@ -223,9 +229,15 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         if(e.getKeyCode() == KeyEvent.VK_UP ||
                 e.getKeyCode() == KeyEvent.VK_W){
             player.up = true;
+            if(gameState == "MENU"){
+                menu.up = true;
+            }
         } else if(e.getKeyCode() == KeyEvent.VK_DOWN ||
                 e.getKeyCode() == KeyEvent.VK_S){
             player.down = true;
+            if(gameState == "MENU"){
+                menu.down = true;
+            }
         }
         if(e.getKeyCode() == KeyEvent.VK_SPACE){
             player.shoot = true;
