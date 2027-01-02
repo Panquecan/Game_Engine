@@ -50,7 +50,7 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
 
     public Menu menu;
 
-    public static String gameState = "NORMAL";
+    public static String gameState = "MENU";
     private boolean showMessageGameOver = true;
     private int framesGameOver = 0;
     private boolean restartGame = false;
@@ -244,6 +244,9 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
         }
         if(e.getKeyCode() == KeyEvent.VK_ENTER){
             this.restartGame = true;
+            if(gameState == "MENU"){
+                menu.enter = true;
+            }
         }
     }
 

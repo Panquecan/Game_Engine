@@ -9,7 +9,7 @@ public class Menu {
     public int currentOption = 0;
     public int maxOption = options.length - 1;
 
-    public boolean up,down;
+    public boolean up,down,enter;
 
     public void tick(){
         if(up){
@@ -26,10 +26,21 @@ public class Menu {
                 currentOption = 0;
             }
         }
+        if(enter){
+            enter = false;
+            if(options[currentOption].equals("Novo jogo")){
+                Game.gameState = "NORMAL";
+            } else if(options[currentOption].equals("Carregar jogo")){
+
+            } else if(options[currentOption].equals("Sair")){
+                System.exit(0);
+            }
+        }
     }
 
     public void render(Graphics g){
-        g.setColor(Color.black);
+        Graphics2D g2 = (Graphics2D) g;
+        g2.setColor(new Color(0,0,0,220));
         g.fillRect(0,0,Game.width*Game.scale,Game.height*Game.scale);
         g.setColor(Color.blue);
         g.setFont(new Font("Arial",Font.BOLD,36));
