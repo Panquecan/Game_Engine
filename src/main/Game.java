@@ -248,6 +248,11 @@ public class Game extends Canvas implements Runnable, KeyListener, MouseListener
                 menu.enter = true;
             }
         }
+        if(e.getKeyCode() == KeyEvent.VK_ESCAPE ||
+        e.getKeyCode() == KeyEvent.VK_BACK_SPACE){
+            gameState = "MENU";
+            menu.pause = true;
+        }
     }
 
     @Override

@@ -11,6 +11,8 @@ public class Menu {
 
     public boolean up,down,enter;
 
+    public boolean pause = false;
+
     public void tick(){
         if(up){
             up = false;
@@ -28,8 +30,9 @@ public class Menu {
         }
         if(enter){
             enter = false;
-            if(options[currentOption].equals("Novo jogo")){
+            if(options[currentOption].equals("Novo jogo") || options[currentOption].equals("Continuar")){
                 Game.gameState = "NORMAL";
+                pause = false;
             } else if(options[currentOption].equals("Carregar jogo")){
 
             } else if(options[currentOption].equals("Sair")){
@@ -47,11 +50,17 @@ public class Menu {
         g.drawString("> HIPER MEGA SUPER GAME <", (Game.width*Game.scale)/2 - 270, 80);
         g.setFont(new Font("Arial",Font.BOLD,26));
         g.setColor(Color.white);
-        g.drawString("Novo jogo", (Game.width*Game.scale)/2 - 60, 160);
+        if(!pause){
+            g.drawString("Novo jogo", (Game.width*Game.scale)/2 - 59, 160);
+
+        } else {
+            g.drawString("Continuar", (Game.width*Game.scale)/2 - 60, 160);
+
+        }
         g.drawString("Carregar jogo", (Game.width*Game.scale)/2 - 85, 220);
         g.drawString("Sair", (Game.width*Game.scale)/2 - 20, 280);
         if(options[currentOption] == "Novo jogo"){
-            g.drawString(">",(Game.width*Game.scale)/2 - 90, 160);
+            g.drawString(">",(Game.width*Game.scale)/2 - 89, 160);
         } else if(options[currentOption] == "Carregar jogo"){
             g.drawString(">",(Game.width*Game.scale)/2 - 115, 220);
         } else if(options[currentOption] == "Sair"){

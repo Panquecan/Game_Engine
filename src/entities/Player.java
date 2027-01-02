@@ -138,10 +138,13 @@ public class Player extends Entity{
             life = 0;
             Game.gameState = "GAME_OVER";
         }
-
-         Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
-         Camera.y = Camera.clamp(this.getY() - (Game.height/2), 0, World.HEIGHT*16 - Game.height);
+        uptadeCamera();
     }
+    public void uptadeCamera(){
+        Camera.x = Camera.clamp(this.getX() - (Game.width/2), 0, World.WIDTH*16 - Game.width);
+        Camera.y = Camera.clamp(this.getY() - (Game.height/2), 0, World.HEIGHT*16 - Game.height);
+    }
+
     public void checkCollisionGun(){
         for(int i = 0; i < Game.entities.size(); i++){
             Entity atual = Game.entities.get(i);
